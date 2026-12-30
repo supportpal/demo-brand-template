@@ -224,6 +224,18 @@
 
     {% block scripts_footer %}{% endblock %}
 
+    {% if Route.has('ticket.channel.chat.js') %}
+        <script>
+            window.supportpalAsyncInit = function () {
+                SupportPal.init({
+                    baseURL: "{{ route('ticket.channel.chat.base') }}",
+                    hash: "demoBrandChat"
+                });
+            };
+        </script>
+        <script async src='{{ route('ticket.channel.chat.js') }}'></script>
+    {% endif %}
+
     {{ View.fireHook('frontend.body_end') }}
 
 </body>
